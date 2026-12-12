@@ -5,7 +5,7 @@
   "description": "Türkiye'de arsa ve arazi araştırması: il, ilçe ve mahalle düzeyinde m² fiyatı, şehrin büyüme yönü, yatırımlar ve devletten satılık arsalar. Land research data for Turkey.",
   "author": { "name": "imarda.ai", "email": "info@imarda.ai", "url": "https://imarda.ai" },
   "homepage": "https://imarda.ai/yapay-zeka-baglantisi",
-  "repository": "https://github.com/imarda-ai/imarda-ai-baglayici",
+  "repository": "https://github.com/imarda-ai/mcp",
   "license": "MIT",
   "keywords": ["arsa", "arazi", "imar", "emlak", "turkiye", "real-estate", "land", "turkey"],
   "icon": "./assets/logo.png",
