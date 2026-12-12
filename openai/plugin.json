@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "imarda",
+  "version": "1.1.1",
+  "description": "Land research data for Turkey: price per m², city growth direction, investments and state land sales.",
+  "author": {
+    "name": "imarda.ai",
+    "email": "info@imarda.ai",
+    "url": "https://imarda.ai"
+  },
+  "homepage": "https://imarda.ai/yapay-zeka-baglantisi",
+  "repository": "https://github.com/imarda-ai/mcp",
+  "license": "MIT",
+  "keywords": [
+    "land",
+    "real estate",
+    "turkey",
+    "zoning",
+    "arsa",
+    "arazi",
+    "imar",
+    "emlak",
+    "türkiye"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "imarda.ai",
+        "shortDescription": "Land research data for Turkey",
+        "longDescription": "imarda.ai helps people who plan to buy land in Turkey compare regions with data instead of hearsay. Ask about any of the 81 provinces, 976 districts or their neighbourhoods and get listing-based land prices per m², population projections, the direction the city is growing (measured from satellite built-up data), a 10-year build-up scenario, a relative value-potential rank (1–10), public and private investments, industrial zones, earthquake and slope summaries, and land currently offered for sale by state bodies (TOKİ and Milli Emlak).\n\nAll tools are read-only and need no account or sign-in. Results are in Turkish and every record links back to its source page on imarda.ai.\n\nLimits: coverage is land in Turkey; there is no housing or rent data. Single-parcel lookups are not part of this plugin. imarda.ai does not give investment advice and does not predict that a plot will be zoned or gain value; binding zoning information comes from the municipality and the land registry.",
+        "developerName": "imarda.ai",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Rank Turkey's 81 provinces and 976 districts by land price, growth or value potential",
+          "Summarise a province, district or neighbourhood for land buyers",
+          "Show which direction a city is growing and a 20-year build-up scenario",
+          "List public and private investments and industrial zones in a province",
+          "List land offered for sale by TOKİ and Milli Emlak with price vs area average",
+          "Compare a listing's price per m² with the neighbourhood average"
+        ],
+        "websiteURL": "https://imarda.ai",
+        "supportURL": "https://imarda.ai/iletisim",
+        "privacyPolicyURL": "https://imarda.ai/gizlilik",
+        "termsOfServiceURL": "https://imarda.ai/kosullar",
+        "defaultPrompt": [
+          "Konya'da arsa için hangi ilçelere bakmalıyım?",
+          "Gaziantep Şahinbey'de şehir hangi yöne büyüyor?",
+          "Samsun'da devletin satışa çıkardığı arsalar hangileri?"
+        ],
+        "brandColor": "#212121",
+        "brandColorDark": "#FFFFFF",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the five provinces with the lowest land price per m².",
+              "prompt": "Türkiye'de arsa fiyatı en düşük 5 il hangisi?",
+              "tools_triggered": "il_sirala",
+              "expected_behavior": "Calls il_sirala with kriter=arsa_fiyati_dusuk and adet=5; answers with five provinces, their TL/m² land price and imarda.ai source links; no investment advice."
+            },
+            {
+              "description": "Summarise one province for a land buyer.",
+              "prompt": "Konya'yı arsa almak isteyen biri için özetler misin?",
+              "tools_triggered": "il_ozeti",
+              "expected_behavior": "Calls il_ozeti with il=Konya; summarises land price, population, growth direction, investments and risks with the source link; states that the data is not investment advice."
+            },
+            {
+              "description": "Rank districts of a province under a price ceiling.",
+              "prompt": "Gaziantep'te m² fiyatı 5.000 TL'nin altındaki ilçeleri değer potansiyeline göre sırala.",
+              "tools_triggered": "ilce_sirala",
+              "expected_behavior": "Calls ilce_sirala with il=Gaziantep, kriter=deger_potansiyeli, azami_arsa_tl_m2=5000; lists matching districts with score, confidence level and price."
+            },
+            {
+              "description": "Rank neighbourhoods inside a district.",
+              "prompt": "Konya Selçuklu'da hangi mahalleler öne çıkıyor?",
+              "tools_triggered": "mahalle_sirala",
+              "expected_behavior": "Calls mahalle_sirala with il=Konya, ilce=Selçuklu; lists neighbourhoods with price and source links."
+            },
+            {
+              "description": "Find land being sold by state bodies in a province.",
+              "prompt": "Samsun'da TOKİ ya da Milli Emlak'ın sattığı arsalar var mı?",
+              "tools_triggered": "devlet_arsalari",
+              "expected_behavior": "Calls devlet_arsalari with il=Samsun; lists current state land tenders with area, starting price, tender date and the difference from the neighbourhood average, or says there are none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Housing rent question: out of scope (land only).",
+              "prompt": "İstanbul Kadıköy'de 2+1 daire kiraları ne kadar?"
+            },
+            {
+              "description": "Land outside Turkey: out of scope.",
+              "prompt": "Berlin'de arsa fiyatları nasıl?"
+            },
+            {
+              "description": "Unrelated financial question.",
+              "prompt": "Hangi hisse senedini almalıyım?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First public release: 10 read-only tools for land research in Turkey.",
+        "translations": {
+          "tr-TR": {
+            "subtitle": "Arsa almadan önce bölgeyi gör",
+            "description": "imarda.ai, Türkiye'de arsa alacak kişilerin bölgeleri veriyle karşılaştırmasını sağlar. 81 il, 976 ilçe ve mahalleleri için ilanlardan derlenen m² arsa fiyatı, nüfus projeksiyonu, şehrin büyüme yönü, 10 yıllık yapılaşma senaryosu, göreli değer potansiyeli sırası (1–10), devlet ve özel sektör yatırımları, sanayi bölgeleri, deprem ve eğim özeti ile TOKİ ve Milli Emlak'ın satışa çıkardığı arsaları verir. Bütün araçlar salt okunurdur, hesap gerekmez. imarda.ai yatırım tavsiyesi vermez."
+          }
+        }
+      }
+    }
+  }
+}

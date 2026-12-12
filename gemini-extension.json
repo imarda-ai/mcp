@@ -1,7 +1,11 @@
 {
   "name": "imarda",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Türkiye'de arsa ve arazi araştırması için imarda.ai bölge verisi: m² fiyatı, büyüme yönü, yatırımlar, devletten satılık arsalar.",
-  "mcpServers": { "imarda": { "httpUrl": "https://imarda.ai/api/mcp" } },
+  "mcpServers": {
+    "imarda": {
+      "httpUrl": "https://imarda.ai/api/mcp"
+    }
+  },
   "contextFileName": "GEMINI.md"
 }

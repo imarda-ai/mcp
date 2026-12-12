@@ -3,8 +3,16 @@
   "name": "ai.imarda/imarda",
   "title": "imarda.ai",
   "description": "Land research data for Turkey: price per m², city growth direction, investments, state land sales.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://imarda.ai",
-  "repository": { "url": "https://github.com/imarda-ai/mcp", "source": "github" },
-  "remotes": [{ "type": "streamable-http", "url": "https://imarda.ai/api/mcp" }]
+  "repository": {
+    "url": "https://github.com/imarda-ai/mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://imarda.ai/api/mcp"
+    }
+  ]
 }
