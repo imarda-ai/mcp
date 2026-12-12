@@ -1,0 +1,8 @@
+{
+  "name": "imarda",
+  "displayName": "imarda.ai",
+  "version": "1.1.0",
+  "description": "Türkiye'de arsa ve arazi araştırması için imarda.ai bölge verisi: m² fiyatı, büyüme yönü, yatırımlar, devletten satılık arsalar.",
+  "logo": "./assets/logo.png",
+  "author": { "name": "imarda.ai", "email": "info@imarda.ai", "url": "https://imarda.ai" }
+}

@@ -1,0 +1,1 @@
+{ "mcpServers": { "imarda": { "type": "http", "url": "https://imarda.ai/api/mcp" } } }

@@ -1,0 +1,15 @@
+{
+  "name": "imarda-ai",
+  "description": "imarda.ai: Türkiye'de arsa ve arazi araştırması için bölge verisi bağlayıcısı.",
+  "owner": {
+    "name": "imarda.ai",
+    "email": "info@imarda.ai"
+  },
+  "plugins": [
+    {
+      "name": "imarda",
+      "source": "./",
+      "description": "Türkiye'de arsa ve arazi araştırması için imarda.ai bölge verisi (MCP bağlayıcısı + araştırma becerisi)."
+    }
+  ]
+}
