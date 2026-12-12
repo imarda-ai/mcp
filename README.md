@@ -12,9 +12,9 @@ Claude, ChatGPT, Gemini ve MCP destekleyen diğer yapay zekâ asistanlarını [i
 | Asistan | Nasıl |
 |---|---|
 | Claude (web, masaüstü, mobil) | [Claude'a ekle](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=imarda.ai&connectorUrl=https%3A%2F%2Fimarda.ai%2Fapi%2Fmcp) |
-| Claude Code | `claude plugin install imarda --marketplace mkubilaytekin/imarda-ai-baglayici` ya da `claude mcp add --transport http imarda https://imarda.ai/api/mcp` |
+| Claude Code | `claude plugin install imarda --marketplace imarda-ai/imarda-ai-baglayici` ya da `claude mcp add --transport http imarda https://imarda.ai/api/mcp` |
 | ChatGPT | Eklentiler → + → Özel MCP sunucusu ekle → adres, kimlik doğrulama yok |
-| Gemini CLI | `gemini extensions install https://github.com/mkubilaytekin/imarda-ai-baglayici` |
+| Gemini CLI | `gemini extensions install https://github.com/imarda-ai/imarda-ai-baglayici` |
 | Antigravity | `agy plugin install ./` (bu depo) ya da `mcp_config.json` içeriğini `~/.gemini/config/mcp_config.json` dosyasına ekleyin |
 | Cursor, VS Code, diğerleri | `{ "mcpServers": { "imarda": { "type": "http", "url": "https://imarda.ai/api/mcp" } } }` |
 
